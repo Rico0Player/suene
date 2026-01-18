@@ -1,0 +1,2080 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Minha Princesa Suene ❤️</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap');
+        
+        :root {
+            --primary-black: #0a0a0a;
+            --secondary-black: #1a1a1a;
+            --card-black: #111111;
+            
+            /* Cores Vermelhas (Padrão) */
+            --accent-red: #ff0040;
+            --deep-red: #cc0033;
+            --dark-red: #990026;
+            --neon-red: #ff1744;
+            --glass-border: rgba(255, 0, 64, 0.3);
+
+            /* NOVAS CORES ROXAS (Para a surpresa da Suene) */
+            --accent-purple: #ae00ff;
+            --deep-purple: #7b00cc;
+            --neon-purple: #d42aff;
+            --glass-border-purple: rgba(174, 0, 255, 0.3);
+
+            --gold: #ffd700;
+            --silver: #c0c0c0;
+            --white: #ffffff;
+            --glass-bg: rgba(17, 17, 17, 0.8);
+            
+            /* NOME DA SUENE APLICADO */
+            --girlfriend-name: "Suene";
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, var(--primary-black) 0%, var(--secondary-black) 50%, #2a0a0a 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+            /* CORREÇÃO 1: Esconde o cursor padrão */
+            cursor: none; 
+            transition: background 0.5s ease-in-out;
+        }
+
+        /* ================================== */
+        /* ===== MODO ROXO (ADICIONADO) ===== */
+        /* ================================== */
+        
+        body.purple-mode {
+            background: linear-gradient(135deg, var(--primary-black) 0%, #2a0a2a 50%, #1a001a 100%);
+            --accent-red: var(--accent-purple);
+            --deep-red: var(--deep-purple);
+            --dark-red: var(--deep-purple);
+            --neon-red: var(--neon-purple);
+            --glass-border: var(--glass-border-purple);
+        }
+        
+        body.purple-mode .custom-cursor {
+            color: var(--accent-purple); /* CORREÇÃO 3: Emoji fica roxo */
+            text-shadow: 0 0 15px var(--accent-purple), 0 0 25px var(--accent-purple);
+        }
+        
+        body.purple-mode .wave-bg {
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(174, 0, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(123, 0, 204, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 40% 80%, rgba(174, 0, 255, 0.1) 0%, transparent 50%);
+        }
+        
+        body.purple-mode .heart-beat {
+            color: var(--accent-purple);
+            filter: drop-shadow(0 0 10px var(--accent-purple));
+        }
+
+        /* Botão de Áudio (Adicionado) */
+        .audio-toggle-btn {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            width: 45px;
+            height: 45px;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 50%;
+            color: var(--white);
+            font-size: 1.5rem;
+            cursor: pointer;
+            z-index: 9990;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+        .audio-toggle-btn:hover {
+            background: var(--accent-red);
+            border-color: var(--neon-red);
+            transform: scale(1.1);
+        }
+
+        /* CORREÇÃO 2: Cursor Flecha do Amor (Emoji 💘) */
+        .custom-cursor {
+            position: fixed;
+            font-size: 2.5rem; /* Tamanho do emoji */
+            color: var(--accent-red);
+            text-shadow: 0 0 15px var(--accent-red), 0 0 25px var(--accent-red);
+            pointer-events: none;
+            /* CORREÇÃO Z-INDEX: Mouse na frente de TUDO */
+            z-index: 99999; 
+            transition: color 0.1s ease, text-shadow 0.1s ease;
+            transform: translate(-10px, -10px); /* Centraliza o emoji */
+        }
+
+        /* Partículas (vão mudar de cor via 'body.purple-mode') */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .particle {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: radial-gradient(circle, var(--accent-red), transparent);
+            border-radius: 50%;
+            animation: float-particle 8s linear infinite;
+            transition: background 0.5s ease;
+        }
+
+        @keyframes float-particle {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* Efeito de ondas dark */
+        .wave-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(255, 0, 64, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(204, 0, 51, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 40% 80%, rgba(153, 0, 38, 0.1) 0%, transparent 50%);
+            animation: wave-move 10s ease-in-out infinite;
+            z-index: 2;
+            transition: background 0.5s ease;
+        }
+
+        @keyframes wave-move {
+            0%, 100% { transform: scale(1) rotate(0deg); }
+            50% { transform: scale(1.2) rotate(3deg); }
+        }
+
+        /* Container principal */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Header dark theme */
+        .header {
+            text-align: center;
+            margin-bottom: 60px;
+            position: relative;
+            animation: slideDown 1.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 200px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent-red), var(--gold), var(--accent-red));
+            border-radius: 2px;
+            animation: glow-line 3s ease-in-out infinite alternate;
+            transition: background 0.5s ease;
+        }
+
+        @keyframes glow-line {
+            0% { box-shadow: 0 0 5px var(--accent-red); }
+            100% { box-shadow: 0 0 25px var(--accent-red), 0 0 35px var(--neon-red); }
+        }
+
+        .header h1 {
+            font-size: 4.5rem;
+            font-weight: 800;
+            background: linear-gradient(45deg, var(--accent-red), var(--gold), var(--neon-red), var(--silver));
+            background-size: 400% 400%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradient-shift 4s ease infinite, text-glow 2s ease-in-out infinite alternate;
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        @keyframes gradient-shift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes text-glow {
+            0% { filter: drop-shadow(0 0 10px var(--accent-red)); }
+            100% { filter: drop-shadow(0 0 25px var(--accent-red)) drop-shadow(0 0 35px var(--neon-red)); }
+        }
+
+        .header p {
+            font-size: 1.4rem;
+            color: var(--silver);
+            font-weight: 300;
+            letter-spacing: 1px;
+            animation: pulse-text 3s ease-in-out infinite;
+        }
+
+        @keyframes pulse-text {
+            0%, 100% { opacity: 0.7; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.05); }
+        }
+
+        /* Nome da namorada */
+        .girlfriend-name::before {
+            content: var(--girlfriend-name);
+        }
+
+        /* Card principal dark theme melhorado */
+        .love-card {
+            background: linear-gradient(135deg, 
+                rgba(17, 17, 17, 0.95) 0%, 
+                rgba(26, 26, 26, 0.9) 50%, 
+                rgba(17, 17, 17, 0.95) 100%);
+            backdrop-filter: blur(30px);
+            border-radius: 25px;
+            padding: 50px 40px;
+            margin: 40px 0;
+            box-shadow: 
+                0 20px 60px rgba(0, 0, 0, 0.8),
+                inset 0 1px 0 var(--glass-border),
+                0 0 40px rgba(0, 0, 0, 0.15),
+                inset 0 -1px 0 rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--glass-border);
+            animation: card-float 8s ease-in-out infinite;
+            text-align: center;
+            position: relative;
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        .love-card:hover {
+            transform: translateY(-5px) scale(1.01);
+            box-shadow: 
+                0 30px 80px rgba(0, 0, 0, 0.9),
+                inset 0 1px 0 rgba(255, 0, 64, 0.4),
+                0 0 60px rgba(255, 0, 64, 0.25),
+                inset 0 -1px 0 rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 0, 64, 0.6);
+        }
+
+        @keyframes card-float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+
+        .love-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, 
+                var(--glass-border) 0%, 
+                transparent 30%, 
+                transparent 70%, 
+                var(--glass-border) 100%);
+            border-radius: 25px;
+            z-index: -1;
+            animation: subtle-glow 6s ease-in-out infinite alternate;
+            transition: background 0.5s ease;
+        }
+
+        @keyframes subtle-glow {
+            0% { opacity: 0.3; }
+            100% { opacity: 0.6; }
+        }
+
+        .love-card h2 {
+            font-size: 3.2rem;
+            font-weight: 700;
+            background: linear-gradient(45deg, var(--white), var(--silver), var(--gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 40px;
+            animation: title-shine 2s ease-in-out infinite;
+        }
+
+        @keyframes title-shine {
+            0%, 100% { filter: brightness(1); }
+            50% { filter: brightness(1.3); }
+        }
+
+        .love-message {
+            font-size: 1.4rem;
+            line-height: 1.8;
+            color: var(--silver);
+            margin-bottom: 50px;
+            font-weight: 300;
+            letter-spacing: 0.5px;
+            animation: message-glow 4s ease-in-out infinite alternate;
+        }
+
+        @keyframes message-glow {
+            0% { text-shadow: 0 0 10px rgba(192, 192, 192, 0.3); }
+            100% { text-shadow: 0 0 20px rgba(192, 192, 192, 0.6), 0 0 30px rgba(255, 0, 64, 0.2); }
+        }
+        
+        /* Citações do Nosso Amor (Nova Interação) */
+        .quote-slider {
+            min-height: 100px;
+            margin: 30px 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.5s ease-in-out;
+        }
+        
+        .quote-text {
+            font-size: 1.6rem;
+            font-style: italic;
+            color: var(--gold);
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
+            max-width: 80%;
+            line-height: 1.5;
+        }
+
+        /* Botão dark theme */
+        .surprise-btn {
+            background: linear-gradient(45deg, var(--accent-red), var(--deep-red));
+            color: var(--white);
+            border: none;
+            padding: 25px 50px;
+            font-size: 1.4rem;
+            font-weight: 600;
+            border-radius: 60px;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            margin: 10px 0;
+            box-shadow: 
+                0 15px 35px rgba(255, 0, 64, 0.4),
+                inset 0 1px 0 rgba(255, 255, 255, 0.2);
+            animation: btn-pulse 3s ease-in-out infinite;
+            border: 2px solid var(--neon-red);
+        }
+
+        .surprise-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 215, 0, 0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .surprise-btn:hover::before {
+            left: 100%;
+        }
+
+        .surprise-btn:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 
+                0 25px 50px rgba(255, 0, 64, 0.6),
+                0 0 30px var(--gold);
+        }
+
+        @keyframes btn-pulse {
+            0%, 100% { box-shadow: 0 15px 35px rgba(255, 0, 64, 0.4); }
+            50% { box-shadow: 0 15px 35px rgba(255, 0, 64, 0.6), 0 0 20px var(--gold); }
+        }
+        
+        /* Botão Dourado */
+        .gold-btn {
+            background: linear-gradient(45deg, var(--gold), #ff8c00);
+            box-shadow: 0 15px 35px rgba(255, 215, 0, 0.4);
+            border-color: var(--gold);
+        }
+        .gold-btn:hover {
+            box-shadow: 0 25px 50px rgba(255, 215, 0, 0.6), 0 0 30px var(--gold);
+        }
+
+
+        /* Galeria de fotos */
+        .photo-gallery {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin: 60px 0;
+            perspective: 1000px;
+        }
+
+        .photo-frame {
+            aspect-ratio: 1;
+            background: linear-gradient(135deg, 
+                var(--card-black) 0%, 
+                var(--secondary-black) 50%, 
+                var(--card-black) 100%);
+            border-radius: 20px;
+            padding: 8px;
+            box-shadow: 
+                0 15px 35px rgba(0, 0, 0, 0.8),
+                inset 0 1px 0 var(--glass-border),
+                0 0 25px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+            animation: frame-float 5s ease-in-out infinite;
+            border: 1px solid var(--glass-border);
+        }
+
+        .photo-frame:nth-child(1) { animation-delay: 0s; }
+        .photo-frame:nth-child(2) { animation-delay: 0.3s; }
+        .photo-frame:nth-child(3) { animation-delay: 0.6s; }
+        .photo-frame:nth-child(4) { animation-delay: 0.9s; }
+        .photo-frame:nth-child(5) { animation-delay: 1.2s; }
+        .photo-frame:nth-child(6) { animation-delay: 1.5s; }
+
+        @keyframes frame-float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+
+        .photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 15px;
+            transition: all 0.4s ease;
+            filter: brightness(0.95) contrast(1.15) saturate(1.1);
+        }
+
+        .photo-frame::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, 
+                var(--glass-border) 0%, 
+                transparent 50%, 
+                var(--glass-border) 100%);
+            border-radius: 20px;
+            opacity: 0;
+            transition: all 0.4s ease;
+            z-index: 1;
+        }
+
+        .photo-frame:hover::before {
+            opacity: 1;
+            animation: photo-shine 1s ease-in-out;
+        }
+
+        @keyframes photo-shine {
+            0% { transform: translateX(-100%) skew(-15deg); }
+            100% { transform: translateX(100%) skew(-15deg); }
+        }
+
+        .photo-frame:hover {
+            transform: translateY(-10px) scale(1.05);
+            box-shadow: 
+                0 25px 50px rgba(0, 0, 0, 0.9),
+                0 0 40px rgba(255, 0, 64, 0.4),
+                inset 0 1px 0 rgba(255, 0, 64, 0.5);
+            border-color: rgba(255, 0, 64, 0.8);
+        }
+
+        .photo-frame:hover img {
+            filter: brightness(1.1) contrast(1.25) saturate(1.2);
+            transform: scale(1.02);
+        }
+
+        .photo-frame[data-fallback] {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: var(--accent-red);
+            text-align: center;
+            background: linear-gradient(135deg, 
+                rgba(17, 17, 17, 0.9) 0%, 
+                rgba(26, 26, 26, 0.95) 50%, 
+                rgba(17, 17, 17, 0.9) 100%);
+        }
+
+        .photo-frame[data-fallback] small {
+            font-size: 0.7rem;
+            color: var(--silver);
+            margin-top: 8px;
+            opacity: 0.8;
+        }
+
+        /* Mensagem especial dark theme */
+        .special-message {
+            background: var(--glass-bg);
+            backdrop-filter: blur(25px);
+            border-radius: 25px;
+            padding: 50px;
+            margin: 60px 0;
+            border: 2px solid var(--glass-border);
+            opacity: 0;
+            transform: translateY(50px) scale(0.9);
+            transition: all 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .special-message::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, 
+                transparent, 
+                var(--glass-border), 
+                rgba(255, 215, 0, 0.1), 
+                transparent);
+            animation: message-wave 4s ease-in-out infinite;
+        }
+
+        @keyframes message-wave {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+
+        .special-message.show {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+            box-shadow: 
+                0 25px 50px rgba(0, 0, 0, 0.7),
+                0 0 40px rgba(255, 0, 64, 0.2);
+        }
+
+        .special-message h3 {
+            background: linear-gradient(45deg, var(--accent-red), var(--gold), var(--neon-red));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 30px;
+            text-align: center;
+            animation: special-glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes special-glow {
+            0% { filter: brightness(1); }
+            100% { filter: brightness(1.3) drop-shadow(0 0 10px var(--accent-red)); }
+        }
+
+        .special-message p {
+            color: var(--silver);
+            font-size: 1.3rem;
+            line-height: 1.8;
+            text-align: center;
+            font-weight: 300;
+        }
+
+        /* ================================== */
+        /* ===== SEÇÃO DE QUIZ E MINIGAME ==== */
+        /* ================================== */
+        
+        .quiz-section, .minigame-section, .anime-section {
+            padding: 40px;
+            margin-top: 60px;
+        }
+        
+        .quiz-card {
+            background: var(--card-black);
+            border-radius: 15px;
+            padding: 30px;
+            margin-top: 20px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.5);
+            border: 1px solid var(--glass-border);
+            transition: border 0.5s ease;
+        }
+        
+        .question {
+            font-size: 1.6rem;
+            color: var(--white);
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+        
+        .options button {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            margin-bottom: 10px;
+            border: 2px solid var(--accent-red);
+            background-color: transparent;
+            color: var(--silver);
+            font-size: 1.1rem;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: left;
+        }
+        
+        .options button:hover {
+            background-color: rgba(255, 0, 64, 0.1);
+            transform: translateX(5px);
+            border-color: var(--neon-red);
+        }
+
+        .options button.correct {
+            background-color: #008000 !important; /* Verde forçado */
+            border-color: #00ff00 !important;
+            color: var(--white) !important;
+        }
+        
+        .options button.wrong {
+            background-color: #8B0000 !important; /* Vermelho escuro forçado */
+            border-color: #ff0000 !important;
+            color: var(--white) !important;
+        }
+        
+        .quiz-result {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-top: 30px;
+            color: var(--gold);
+            animation: pulse-text 1s infinite alternate;
+        }
+
+        /* ================================== */
+        /* ===== MINI-GAME 3.0 (MELHORADO) ==== */
+        /* ================================== */
+
+        .game-area {
+            width: 100%;
+            height: 400px;
+            background: linear-gradient(135deg, var(--card-black), var(--primary-black));
+            border: 2px solid var(--neon-red);
+            border-radius: 15px;
+            position: relative;
+            overflow: hidden;
+            margin: 20px auto;
+            cursor: crosshair;
+            box-shadow: 0 0 20px rgba(255, 0, 64, 0.5);
+        }
+        
+        /* ANIMAÇÃO DE MOVIMENTO DOS ALVOS (NOVA) */
+        @keyframes float-across-lr {
+            0% { transform: translateX(-100px); }
+            100% { transform: translateX(calc(100vw + 100px)); }
+        }
+        @keyframes float-across-rl {
+            0% { transform: translateX(calc(100vw + 100px)); }
+            100% { transform: translateX(-100px); }
+        }
+
+        .target-item {
+            position: absolute;
+            font-size: 2.5rem;
+            cursor: pointer;
+            transition: transform 0.1s;
+            animation-name: float-across-lr;
+            animation-timing-function: linear;
+        }
+        
+        .target-item:hover {
+            transform: scale(1.3);
+        }
+        
+        /* Congela a animação (NOVO) */
+        .game-area.frozen .target-item {
+            animation-play-state: paused !important;
+        }
+
+        .game-score {
+            font-size: 1.5rem;
+            color: var(--gold);
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+        
+        .game-round {
+            font-size: 1.3rem;
+            color: var(--silver);
+            margin-bottom: 15px;
+        }
+
+        .game-timer {
+            font-size: 1.5rem;
+            color: var(--neon-red);
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .game-status-message {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--neon-red);
+            background: rgba(0, 0, 0, 0.7);
+            padding: 10px 20px;
+            border-radius: 10px;
+            z-index: 100;
+            animation: text-glow 1.5s infinite alternate;
+            display: none;
+        }
+        
+        .feedback-popup {
+            position: fixed;
+            z-index: 99999;
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--gold);
+            text-shadow: 0 0 10px var(--neon-red);
+            pointer-events: none;
+            animation: fade-up 1s ease-out forwards;
+            opacity: 0;
+        }
+
+        @keyframes fade-up {
+            from { opacity: 1; transform: translateY(0); }
+            to { opacity: 0; transform: translateY(-50px); }
+        }
+        
+        /* ================================== */
+        /* ===== SEÇÃO DO ANIME (NOVA) ===== */
+        /* ================================== */
+        
+        .anime-poster {
+            width: 100%;
+            max-width: 300px;
+            border-radius: 15px;
+            margin: 0 auto 30px auto;
+            border: 2px solid var(--glass-border);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            /* Adiciona um brilho suave */
+            filter: drop-shadow(0 0 15px var(--glass-border));
+        }
+        
+        .anime-text {
+            text-align: left;
+            font-size: 1.2rem;
+            color: var(--silver);
+            line-height: 1.8;
+        }
+        
+        .anime-text strong {
+            color: var(--gold);
+            font-weight: 600;
+        }
+
+
+        /* ================================== */
+        /* ===== SEÇÃO DE VÍDEO ==== */
+        /* ================================== */
+        
+        .video-section {
+            padding: 40px;
+            margin-top: 60px;
+        }
+        .video-container {
+            position: relative;
+            width: 100%;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            border-radius: 15px;
+            margin-top: 30px;
+            border: 2px solid var(--glass-border);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            transition: border 0.5s ease, box-shadow 0.5s ease;
+        }
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+        .video-section h2 {
+            font-size: 3.2rem;
+            font-weight: 700;
+            background: linear-gradient(45deg, var(--white), var(--silver), var(--gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 20px;
+            animation: title-shine 2s ease-in-out infinite;
+        }
+        .video-section .love-message {
+            margin-bottom: 30px;
+        }
+
+
+        /* Footer dark theme */
+        .footer {
+            text-align: center;
+            padding: 60px 0;
+            color: var(--silver);
+            font-size: 1.3rem;
+            position: relative;
+        }
+
+        .footer::before {
+            content: '';
+            position: absolute;
+            top: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 300px;
+            height: 2px;
+            background: linear-gradient(90deg, var(--accent-red), var(--gold), var(--accent-red));
+            border-radius: 1px;
+            animation: footer-line 3s ease-in-out infinite alternate;
+            transition: background 0.5s ease;
+        }
+
+        @keyframes footer-line {
+            0% { width: 100px; opacity: 0.5; }
+            100% { width: 300px; opacity: 1; }
+        }
+
+        .heart-beat {
+            color: var(--accent-red);
+            animation: mega-heartbeat 1s ease-in-out infinite;
+            font-size: 2rem;
+            display: inline-block;
+            filter: drop-shadow(0 0 10px var(--accent-red));
+            transition: all 0.5s ease;
+        }
+
+        @keyframes mega-heartbeat {
+            0%, 100% { transform: scale(1); }
+            25% { transform: scale(1.3) rotate(5deg); }
+            50% { transform: scale(1.1) rotate(-5deg); }
+            75% { transform: scale(1.2) rotate(3deg); }
+        }
+
+        /* Efeitos de explosão */
+        .heart-explosion {
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            font-size: 2rem;
+            animation: heart-explode 2s ease-out forwards;
+        }
+
+        @keyframes heart-explode {
+            0% { 
+                transform: scale(0) rotate(0deg); 
+                opacity: 1; 
+            }
+            50% { 
+                transform: scale(1.5) rotate(180deg); 
+                opacity: 1; 
+            }
+            100% { 
+                transform: scale(0.5) rotate(360deg); 
+                opacity: 0; 
+            }
+        }
+
+        /* Loading dark theme */
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--primary-black), var(--secondary-black));
+            z-index: 10000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: fadeOut 2s ease-in-out 3s forwards;
+        }
+
+        .loading-heart {
+            font-size: 4rem;
+            animation: loading-pulse 1s ease-in-out infinite;
+            color: var(--accent-red);
+            filter: drop-shadow(0 0 20px var(--accent-red));
+        }
+
+        @keyframes loading-pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.5) rotate(45deg); }
+        }
+
+        @keyframes fadeOut {
+            to { opacity: 0; visibility: hidden; }
+        }
+        
+        /* CSS DO POPUP DE MENSAGENS (Adaptado) */
+        .popup-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(20px);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 20000;
+            animation: fadeInPopup 0.5s ease;
+        }
+
+        .popup {
+            background: linear-gradient(135deg, var(--card-black), var(--secondary-black));
+            border: 2px solid var(--glass-border);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.8), 0 0 50px rgba(0, 0, 0, 0.3);
+            border-radius: 20px;
+            width: 90%;
+            max-width: 500px; /* Aumentado para caber a letra */
+            text-align: center;
+            padding: 40px 30px;
+            position: relative;
+            animation: card-float 6s ease-in-out infinite 1s;
+            transition: border 0.5s ease, box-shadow 0.5s ease;
+        }
+
+        .popup-title {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            font-size: 2rem;
+            background: linear-gradient(45deg, var(--accent-red), var(--gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 25px;
+            transition: background 0.5s ease;
+        }
+
+        .popup #loveMessage {
+            font-size: 1.3rem;
+            color: var(--silver);
+            line-height: 1.7;
+            margin-bottom: 30px;
+            min-height: 80px;
+            font-weight: 300;
+        }
+        
+        /* CSS para o Modal da Música (NOVO) */
+        .music-modal-content {
+            text-align: left;
+            max-height: 60vh;
+            overflow-y: auto;
+            color: var(--silver);
+            padding-right: 15px; /* Espaço para a barra de rolagem */
+        }
+        
+        .music-modal-content h3 {
+            font-size: 1.8rem;
+            color: var(--gold);
+            margin-bottom: 15px;
+            border-bottom: 1px solid var(--glass-border);
+            padding-bottom: 10px;
+        }
+        
+        .music-modal-content p {
+            font-size: 1.1rem;
+            line-height: 1.7;
+            margin-bottom: 25px;
+            font-style: italic;
+        }
+        
+        .music-modal-content pre {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            line-height: 1.8;
+            white-space: pre-wrap; /* Quebra de linha da letra */
+            opacity: 0.8;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 2.5rem;
+            color: var(--accent-red);
+            cursor: pointer;
+            border: none;
+            background: none;
+            transition: transform 0.3s ease, color 0.5s ease;
+        }
+        .close-btn:hover {
+            transform: scale(1.2) rotate(90deg);
+            color: var(--gold);
+        }
+
+        .next-btn {
+            background: linear-gradient(45deg, var(--accent-red), var(--deep-red));
+            color: var(--white);
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--neon-red);
+        }
+        .next-btn:hover {
+            transform: translateY(-3px) scale(1.03);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+        }
+
+        @keyframes fadeInPopup {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Responsivo */
+        @media (max-width: 768px) {
+            .photo-gallery { 
+                grid-template-columns: 1fr;
+                gap: 15px; 
+            }
+            .surprise-btn {
+                padding: 15px 30px;
+                font-size: 1.1rem;
+            }
+            .quiz-section h2, .minigame-section h2, .anime-section h2 {
+                font-size: 2.5rem !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="loading-overlay">
+        <div class="loading-heart">❤️</div>
+    </div>
+
+    <audio id="background-music" src="sua-musica.mp3" loop></audio>
+    <audio id="hit-sound" src="acerto.mp3" preload="auto"></audio> 
+    <button id="audio-toggle" class="audio-toggle-btn">🔇</button>
+
+    <div class="custom-cursor">💘</div>
+
+    <div class="particles"></div>
+    <div class="wave-bg"></div>
+
+    <div class="container">
+        <header class="header">
+            <h1>Para Minha <span class="girlfriend-name"></span></h1>
+            <p>Uma declaração de amor criada especialmente para você ❤️</p>
+        </header>
+
+        <main class="love-card">
+            <h2>Minha Alma Gêmea 💕</h2>
+            
+            <div class="quote-slider" id="quoteSlider">
+                <p class="quote-text">Nosso amor é a melhor história que já vivemos! ✨</p>
+            </div>
+            
+            <div class="love-message">
+                <p><span class="girlfriend-name"></span>, você é a razão do meu despertar feliz e o último pensamento antes de dormir. Com você descobri que o amor verdadeiro não é apenas um sentimento, é um lar, é paz, é a certeza de que encontrei minha pessoa para sempre! ❤️</p>
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: 15px;">
+                <button class="surprise-btn" onclick="showSurprise()">
+                    ✨ Uma Surpresa Especial Para Você ✨
+                </button>
+                
+                <button class="surprise-btn gold-btn" id="loveBtn">
+                    💌 Nossas Mensagens 💌
+                </button>
+                
+                <button class="surprise-btn" id="musicReasonBtn" style="background: linear-gradient(45deg, var(--accent-purple), var(--deep-purple)); border-color: var(--neon-purple);">
+                    🎶 O Motivo da Música 🎶
+                </button>
+            </div>
+            
+            <div class="special-message" id="specialMessage">
+                <h3>💖 Do Fundo Do Meu Coração 💖</h3>
+                <p><span class="girlfriend-name"></span>, você é o presente mais lindo que a vida me deu. Cada sorriso seu ilumina meu mundo, cada abraço seu me faz sentir em casa, cada "eu te amo" seu é música para minha alma.</p>
+                <br>
+                <p>Obrigado por ser minha companheira de sonhos, minha parceira de vida, minha melhor amiga e meu grande amor. Você é tudo que sempre sonhei e muito mais! 💝</p>
+            </div>
+        </main>
+
+        <section class="minigame-section love-card">
+            <h2>🎯 Mini-Game: Caça aos Tesouros 💎</h2>
+            <div class="love-message" style="margin-bottom: 20px;">
+                <p>Mostre seu reflexo, Minha Princesa! Pegue os itens bons (❤️, 🌻, 🍬, 🐱) e desvie dos ruins (💔)!</p>
+            </div>
+            <div style="display: flex; justify-content: space-around; margin-bottom: 15px;">
+                <div class="game-score">Pontos: <span id="gameScore">0</span></div>
+                <div class="game-round">Round: <span id="gameRound">1</span></div>
+                <div class="game-timer">Tempo: <span id="gameTimer">30</span>s</div>
+            </div>
+            <button class="surprise-btn gold-btn" id="startGameBtn">
+                Iniciar Jogo!
+            </button>
+            <div class="game-area" id="gameArea">
+                <div class="game-status-message" id="gameStatus">Clique em Iniciar!</div>
+            </div>
+        </section>
+
+        <section class="quiz-section love-card">
+            <h2>❓ Quiz: O Quão Bem Você Nos Conhece?</h2>
+            <div class="love-message" style="margin-bottom: 20px;">
+                <p>Responda 5 perguntas sobre nossa história. Cada acerto revela um segredo do meu coração. Boa sorte, meu amor!</p>
+            </div>
+            <div id="quizContainer"></div>
+            <div id="quizResult" class="quiz-result" style="display: none;"></div>
+            <button class="surprise-btn" id="restartQuizBtn" style="display: none; margin-top: 20px;">
+                Tentar Novamente
+            </button>
+        </section>
+
+        <section class="photo-gallery">
+            <div class="photo-frame">
+                <img src="img/1.jpeg" alt="Nossa primeira foto juntos" onerror="this.style.display='none'; this.parentNode.innerHTML='📸<br><small>Foto 1</small>';">
+            </div>
+            <div class="photo-frame">
+                <img src="img/2.jpeg" alt="Momento especial" onerror="this.style.display='none'; this.parentNode.innerHTML='💕<br><small>Foto 2</small>';">
+            </div>
+            <div class="photo-frame">
+                <img src="img/3.jpeg" alt="Lembrança querida" onerror="this.style.display='none'; this.parentNode.innerHTML='🌹<br><small>Foto 3</small>';">
+            </div>
+            <div class="photo-frame">
+                <img src="img/4.jpeg" alt="Nosso amor" onerror="this.style.display='none'; this.parentNode.innerHTML='✨<br><small>Foto 4</small>';">
+            </div>
+            <div class="photo-frame">
+                <img src="img/5.jpeg" alt="Momento único" onerror="this.style.display='none'; this.parentNode.innerHTML='💖<br><small>Foto 5</small>';">
+            </div>
+            <div class="photo-frame">
+                <img src="img/6.jpeg" alt="Para sempre" onerror="this.style.display='none'; this.parentNode.innerHTML='🥰<br><small>Foto 6</small>';">
+            </div>
+        </section>
+        
+        <section class="anime-section love-card">
+            <h2>🐱 Nossa Série: Diário de uma Apotecária 🐱</h2>
+            <div class="love-message" style="margin-bottom: 30px;">
+                <p>Sobre a série que você me fez assistir...</p>
+            </div>
+            
+            <img src="maomao.png" alt="Diário de uma Apotecária" class="anime-poster" onerror="this.style.display='none';">
+            
+            <div class="anime-text">
+                <p>
+                    Minha princesa, quando você me pediu para assistir "Diário de uma Apotecária", eu comecei a ver... e não consegui mais parar.
+                </p>
+                <p>
+                    Eu sei que você me indicou porque é incrível, mas o motivo principal de eu ter amado foi outro: Eu vi você na Maomao o tempo todo.
+                </p>
+                <p>
+                    Não é só porque ela é uma gênia com seus conhecimentos médicos e venenos, o que me lembra o quão inteligente você é nas suas faculdades. É o jeito dela.
+                </p>
+                <p>
+                    Ela é focada, super esforçada, meio cínica e "bruta" com quem merece (igualzinho a você!), mas ao mesmo tempo é engraçada, curiosa e (claro) completamente apaixonada por gatos.
+                </p>
+                <p>
+                    Eu assistia e pensava: "Caramba, essa é a Suene". Ver a Maomao desvendando mistérios e sendo a pessoa mais inteligente da sala me lembrava o tempo todo o quanto eu te admiro.
+                </p>
+                <p>
+                    Obrigado por me apresentar a ela... e por ser a minha Maomao. 💖
+                </p>
+            </div>
+        </section>
+
+
+        <section class="video-section love-card">
+            <h2>🌻 Nosso Vídeo 🌻</h2>
+            <div class="love-message">
+                <p>Um videozinho para relembrar um de nossos momentos mais especiais...</p>
+            </div>
+            <div class="video-container">
+                <iframe 
+                    width="560" 
+                    height="315" 
+                    src="https://www.youtube.com/embed/UpgAqrrzxLM" 
+                    title="YouTube video player" 
+                    frameborder="0" 
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                    allowfullscreen>
+                </iframe>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <p>Criado com todo <span class="heart-beat">❤️</span> do universo por <strong>Rico</strong></p>
+            <p>Para a <span class="girlfriend-name"></span> mais especial do mundo! 💫</p>
+            <p>Espero que tenha gostado, te amo meu amor! 💑</p>
+        </footer>
+    </div>
+    
+    <div class="popup-overlay" id="popupOverlay">
+        <div class="popup">
+            <button class="close-btn" id="closePopup">&times;</button>
+            <h2 class="popup-title">💌 Nossas Mensagens 💌</h2>
+            <p id="loveMessage">Mensagem de amor aparece aqui!</p>
+            <button class="next-btn" id="nextMsg">Próxima 💕</button>
+        </div>
+    </div>
+    
+    <div class="popup-overlay" id="musicReasonOverlay">
+        <div class="popup">
+            <button class="close-btn" id="closeMusicPopup">&times;</button>
+            <h2 class="popup-title">🎶 Nossa Trilha Sonora 🎶</h2>
+            <div class="music-modal-content">
+                <h3>Por que eu escolhi essa música?</h3>
+                <p>
+                    Meu amor, eu escolhi essa música porque ela fala exatamente o que eu sinto, mas não sei como dizer.
+                    <br><br>
+                    Quando o Knust canta <strong>"Você é a parte mais bonita de mim"</strong>, é a mais pura verdade. Você me completa, minha branquinha.
+                    <br><br>
+                    Você é o meu <strong>"arco-íris sob nuvens cinzas"</strong>; a luz que ilumina meus dias mais difíceis. E quando o Lil Chainz fala <strong>"Se tu segurar minha mão, prometo não soltar"</strong>, é a minha promessa para você. Mesmo com todos os erros e falhas, eu sempre vou segurar sua mão.
+                    <br><br>
+                    Essa música é a nossa história, minha princesa.
+                </p>
+                
+                <h3>Letra (Knust & Lil Chainz)</h3>
+                <pre>
+[Knust]
+Eu sei que o céu tem o melhor pra nós
+E colorir é o meu ponto de vista
+Um arco-íris sob nuvens cinzas
+Dizem que amanhã
+Flores cantarão no seu jardim
+Quanto tempo faz
+Quanto tempo faz
+Você é a parte mais bonita de mim
+Você é a parte mais bonita de mim
+Você é a parte mais bonita de mim
+Você é a parte mais bonita de mim
+
+[Lil Chainz]
+Quantas vezes pedi pra você voltar
+Você é a melhor parte de mim
+Se tu segurar minha mão, prometo não soltar
+Quando cê vai embora fica tão ruim
+Eu não quero mais
+Te ver partir
+Eu quero voltar atrás
+Desculpa por todos erros que eu cometi
+Eu não quero mais
+Te vеr partir
+Eu quero voltar atrás
+Desculpa por todos erros quе eu cometi
+
+[Knust]
+Quanto tempo faz
+Quanto tempo faz
+Você é a parte mais bonita de mim
+Você é a parte mais bonita de mim
+Você é a parte mais bonita de mim
+Você é a parte mais bonita de mim
+                </pre>
+            </div>
+        </div>
+    </div>
+
+
+    <script>
+        
+        // =========================================================
+        // ===== Variáveis e Elementos do DOM (Rico & Suene) =====
+        // =========================================================
+        
+        const GF_NAME = "Suene";
+        const BF_NAME = "Rico";
+        const AUDIO_SRC = "sua-musica.mp3"; 
+        const PURPLE_DURATION = 5000;
+        const FEEDBACK_DELAY = 5000; // CORREÇÃO 3: Aumentado para 5 segundos
+
+        const backgroundMusic = document.getElementById('background-music');
+        const audioToggle = document.getElementById('audio-toggle');
+        const hitSound = document.getElementById('hit-sound');
+        const body = document.body;
+
+        let isMusicPlaying = false;
+        let soundVisualizerInterval;
+        let achievementTimeout;
+
+
+        // =========================================================
+        // ===== CORREÇÃO 1: CURSOR CUSTOMIZADO (Otimizado) =====
+        // =========================================================
+        let cursor = document.querySelector('.custom-cursor');
+        
+        document.addEventListener('mousemove', (e) => {
+            // Garante que o cursor siga o mouse
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+        });
+
+        // =========================================================
+        // ===== NOVA INTERAÇÃO: CITAÇÕES DE AMOR (SLIDER) =====
+        // =========================================================
+        const loveQuotes = [
+            'Lembre-se do nosso primeiro beijo, meu amor! 💋',
+            'O dia em que vimos aquele pôr do sol juntos foi mágico! 🌄',
+            'Você me inspira a ser melhor. Amo você, Suene! 💜',
+            'Nossa música favorita sempre será... 🎶',
+            'Amo a forma como você ri. É o som mais lindo do mundo! 😊',
+            'Você é a pessoa mais inteligente e linda que eu conheço. ✨',
+            'Você é a parte mais bonita de mim. 💖'
+        ];
+        
+        const quoteSlider = document.getElementById('quoteSlider');
+        const quoteText = quoteSlider.querySelector('.quote-text');
+        let currentQuoteIndex = 0;
+
+        function updateQuote() {
+            quoteSlider.style.opacity = 0; // Fade out
+            
+            setTimeout(() => {
+                quoteText.textContent = loveQuotes[currentQuoteIndex];
+                quoteSlider.style.opacity = 1; // Fade in
+                currentQuoteIndex = (currentQuoteIndex + 1) % loveQuotes.length;
+            }, 500); // Espera o fade out (0.5s)
+        }
+
+        setInterval(updateQuote, 5000);
+        setTimeout(updateQuote, 100); 
+
+        // =========================================================
+        // ===== LÓGICA DE ÁUDIO (COM SOM DE ACERTO) =====
+        // =========================================================
+        
+        hitSound.volume = 0.6;
+        
+        function playHitSound() {
+            hitSound.currentTime = 0;
+            hitSound.play().catch(e => console.log('Erro ao tocar som: ', e));
+        }
+
+        function createSoundWave() {
+            const wave = document.createElement('div');
+            wave.style.cssText = `
+                width: 4px;
+                height: ${Math.random() * 50 + 10}px;
+                background: linear-gradient(to top, var(--accent-red), var(--gold));
+                border-radius: 2px;
+                animation: sound-wave 0.5s ease-in-out infinite alternate;
+                margin-right: 2px;
+                box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+                transition: all 0.5s ease;
+            `;
+            
+            const container = document.querySelector('.sound-visualizer') || createSoundContainer();
+            container.appendChild(wave);
+            
+            setTimeout(() => wave.remove(), 1000);
+        }
+
+        function createSoundContainer() {
+            const container = document.createElement('div');
+            container.className = 'sound-visualizer';
+            container.style.cssText = `
+                position: fixed;
+                bottom: 20px;
+                left: 20px;
+                display: flex;
+                align-items: end;
+                z-index: 1000;
+                gap: 2px;
+            `;
+            body.appendChild(container);
+            return container;
+        }
+        
+        function playMusic() {
+            backgroundMusic.volume = 0.3;
+            backgroundMusic.play().then(() => {
+                isMusicPlaying = true;
+                audioToggle.textContent = '🔊';
+                soundVisualizerInterval = setInterval(createSoundWave, 150);
+            }).catch(error => {
+                isMusicPlaying = false;
+                audioToggle.textContent = '🔇';
+            });
+        }
+        
+        document.body.addEventListener('click', () => {
+            if (!isMusicPlaying) {
+                playMusic();
+            }
+        }, { once: true });
+        
+        audioToggle.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (isMusicPlaying) {
+                backgroundMusic.pause();
+                audioToggle.textContent = '🔇';
+                clearInterval(soundVisualizerInterval);
+            } else {
+                backgroundMusic.play();
+                audioToggle.textContent = '🔊';
+                soundVisualizerInterval = setInterval(createSoundWave, 150);
+            }
+            isMusicPlaying = !isMusicPlaying;
+        });
+
+
+        // =========================================================
+        // ===== FUNÇÃO SURPRESA (ROXO E GIRASSOL) =====
+        // =========================================================
+        
+        function showSurprise() {
+            const message = document.getElementById('specialMessage');
+            message.classList.add('show');
+            
+            createHeartExplosion();
+            createTeAmoAnimation();
+            
+            if (navigator.vibrate) {
+                navigator.vibrate([200, 100, 200, 100, 300]);
+            }
+            
+            body.classList.add('purple-mode');
+            
+            setTimeout(() => {
+                body.classList.remove('purple-mode');
+            }, PURPLE_DURATION);
+
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => createParticle(), i * 50);
+            }
+        }
+
+        // Animação "TE AMO" (MODIFICADA com frases aleatórias)
+        function createTeAmoAnimation() {
+            const teAmoTexts = [
+                'TE AMO, SUENE ❤️', '💖 MINHA BRANQUINHA 💖', 'EU TE AMO!',
+                '💜 MEU AMOR 💜', 'TE AMO PARA SEMPRE!', '💕 VOCÊ É TUDO 💕',
+                'MEU CORAÇÃO É SEU!', '🥰 TE AMO DEMAIS 🥰', '🌻 MEU GIRASSOL 🌻',
+                'RICO & SUENE 💖'
+            ];
+            
+            const mainTeAmo = document.createElement('div');
+            mainTeAmo.innerHTML = teAmoTexts[Math.floor(Math.random() * teAmoTexts.length)];
+            mainTeAmo.style.cssText = `
+                position: fixed;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                font-size: 4rem;
+                font-weight: bold;
+                background: linear-gradient(45deg, var(--accent-purple), var(--gold), var(--neon-purple));
+                background-size: 200% 200%;
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+                background-clip: text;
+                z-index: 9999;
+                pointer-events: none;
+                animation: te-amo-main 4s ease-out forwards;
+                text-shadow: 0 0 30px var(--accent-purple);
+                filter: drop-shadow(0 0 20px var(--accent-purple));
+            `;
+            body.appendChild(mainTeAmo);
+            setTimeout(() => mainTeAmo.remove(), 4000);
+
+            for (let i = 0; i < 8; i++) {
+                setTimeout(() => {
+                    const teAmo = document.createElement('div');
+                    const randomText = teAmoTexts[Math.floor(Math.random() * teAmoTexts.length)];
+                    teAmo.innerHTML = randomText;
+                    
+                    const startX = Math.random() * window.innerWidth;
+                    const startY = Math.random() * window.innerHeight;
+                    
+                    teAmo.style.cssText = `
+                        position: fixed;
+                        left: ${startX}px;
+                        top: ${startY}px;
+                        font-size: ${Math.random() * 2 + 1.5}rem;
+                        font-weight: bold;
+                        color: ${Math.random() > 0.5 ? 'var(--accent-purple)' : 'var(--gold)'};
+                        z-index: 9998;
+                        pointer-events: none;
+                        animation: te-amo-float 3s ease-out forwards;
+                        text-shadow: 0 0 15px var(--accent-purple);
+                        filter: drop-shadow(0 0 10px var(--gold));
+                    `;
+                    body.appendChild(teAmo);
+                    setTimeout(() => teAmo.remove(), 3000);
+                }, i * 200);
+            }
+        }
+
+        // Explosão de corações (MODIFICADA)
+        function createHeartExplosion() {
+            const hearts = ['💜', '💖', '🌻', '✨', '💕', '🥰', '❤️', '🌟'];
+            
+            for (let i = 0; i < 30; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.className = 'heart-explosion';
+                    heart.innerHTML = hearts[Math.floor(Math.random() * hearts.length)];
+                    heart.style.left = Math.random() * window.innerWidth + 'px';
+                    heart.style.top = Math.random() * window.innerHeight + 'px';
+                    heart.style.fontSize = `${Math.random() * 1 + 1.5}rem`;
+                    heart.style.color = Math.random() > 0.5 ? 'var(--accent-purple)' : 'var(--gold)'; 
+                    body.appendChild(heart);
+                    
+                    setTimeout(() => heart.remove(), 2000);
+                }, i * 100);
+            }
+        }
+        
+        
+        // =========================================================
+        // ===== POPUP DE MENSAGENS (COM MAIS FRASES E CORRIGIDO) =====
+        // =========================================================
+
+        const messages = [
+          "Eu te amo tanto, minha branquinha!", "Nossa conexão é tão forte que nem o tempo consegue separar 💫",
+          "Eu amo o teu sorriso, ele melhora o meu dia!", "Você é a pessoa mais incrível que eu já conheci 💖",
+          "Você é meu girassol 🌻, sempre iluminando meus dias.", "Meu amor por você é infinito como o céu estrelado ✨",
+          "Nada é mais bonito que ver você sorrindo!", "Você é meu lugar seguro, minha paz e meu motivo pra tudo.",
+          "Se eu pudesse escolher de novo, escolheria você todas as vezes 💞", "Te amar é o melhor sentimento do mundo!",
+          "O som da sua risada é a minha melodia favorita 🎶", "Com você, até o silêncio é poesia 💫",
+          "Eu te amo, minha princesa, minha branquinha, meu amor!", "Você é o melhor capítulo da minha história 📖💖",
+          "O mundo fica mais bonito quando penso em você 🌹", "Obrigado por ser minha parceira de vida, meu girassol 🌻💜",
+          "Meu anjo, você é a paz que eu nunca soube que precisava. ✨", "Amo seu jeito de ser, minha Princesa. Você me completa.",
+          "Você é a melodia que toca no meu coração o dia todo, minha vida.", "Com você, cada dia é o Dia dos Namorados. 🌹",
+          "Meu Docinho, seu abraço é meu lugar favorito no mundo.", "Mesmo em dias ruins, seu sorriso é o sol que eu preciso. 🌻",
+          "Nossos momentos são os tesouros que eu guardo. Minha Branquinha!", "Seu amor é o meu superpoder. 💪",
+          "Você é a melhor parte do meu presente e a promessa do meu futuro. 💜", "Obrigado por me fazer sentir o homem mais sortudo do universo.",
+          "Você é a obra de arte mais bonita que já vi, meu amorzinho.", "Juntos, somos invencíveis. Rico + Suene para sempre. ♾️",
+          "Sua voz é o meu som favorito. Liga para mim? 😉", "Eu te amo até nos seus piores momentos, minha Suene.",
+          "Olhar nos seus olhos é como olhar para um céu estrelado. Tão lindo! ⭐"
+        ];
+
+        const btnPopup = document.getElementById('loveBtn');
+        const overlay = document.getElementById('popupOverlay');
+        const closeBtn = document.getElementById('closePopup');
+        const nextBtn = document.getElementById('nextMsg');
+        const msgEl = document.getElementById('loveMessage');
+
+        let current = 0;
+
+        function showPopupMessage() {
+          msgEl.textContent = messages[current];
+        }
+
+        btnPopup.addEventListener('click', () => {
+          overlay.style.display = 'flex';
+          current = Math.floor(Math.random() * messages.length);
+          showPopupMessage();
+        });
+
+        closeBtn.addEventListener('click', () => {
+          overlay.style.display = 'none';
+        });
+
+        overlay.addEventListener('click', (e) => {
+            if (e.target === overlay) {
+                overlay.style.display = 'none';
+            }
+        });
+
+        nextBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          current = (current + 1) % messages.length;
+          showPopupMessage();
+        });
+        
+        
+        // =========================================================
+        // ===== NOVO POP-UP: MOTIVO DA MÚSICA =====
+        // =========================================================
+        
+        const musicReasonBtn = document.getElementById('musicReasonBtn');
+        const musicReasonOverlay = document.getElementById('musicReasonOverlay');
+        const closeMusicPopup = document.getElementById('closeMusicPopup');
+
+        musicReasonBtn.addEventListener('click', () => {
+            musicReasonOverlay.style.display = 'flex';
+        });
+        
+        closeMusicPopup.addEventListener('click', () => {
+            musicReasonOverlay.style.display = 'none';
+        });
+
+        musicReasonOverlay.addEventListener('click', (e) => {
+            if (e.target === musicReasonOverlay) {
+                musicReasonOverlay.style.display = 'none';
+            }
+        });
+
+        
+        // =========================================================
+        // ===== SEÇÃO DE QUIZ (CORRIGIDA PARA AVANÇAR E REINICIAR) =====
+        // =========================================================
+
+        const quizData = [
+            {
+                question: "Qual é o meu apelido favorito para você, Suene?",
+                options: ["Meu Girassol 🌻", "Princesa", "Branquinha"],
+                correctAnswer: "Branquinha",
+                feedback: "Acertou! Minha Branquinha é o meu docinho. Você sempre sabe a resposta, meu amor! 💖"
+            },
+            {
+                question: "Qual foi a primeira coisa que pedi para você fazer (ou assistirmos) juntos?",
+                options: ["Fazer uma receita nova", "Assistir anime ou Jogar junto", "Assistir Friends"],
+                correctAnswer: "Assistir anime ou Jogar junto",
+                feedback: "Isso mesmo! Nossa conexão começou com diversão. Você é a melhor parceira de jogos e vida! 🎮"
+            },
+            {
+                question: "Qual item de comida/doce eu não resisto e quase sempre te peço para compartilhar?",
+                options: ["Brigadeiro de Colher", "Empadão", "Chocolate Alpino"],
+                correctAnswer: "Empadão",
+                feedback: "Minha vida! Você sabe exatamente do que eu mais gosto. Sempre dividindo tudo, até o último pedaço do Empadão! 😋"
+            },
+            {
+                question: "Se eu te desse uma flor que não fosse girassol, qual seria?",
+                options: ["Rosa Rosa", "Orquídea", "Tulipa"],
+                correctAnswer: "Rosa Rosa",
+                feedback: "Acertou na mosca, Minha Princesa! A Rosa Rosa simboliza a pureza e a beleza do seu coração. 🌹"
+            },
+            {
+                question: "Qual lugar eu mais sonho em visitar com você?",
+                options: ["Rio de Janeiro", "Países Europeus Frios e Montanhosos", "Paris, França 🇫🇷"],
+                correctAnswer: "Países Europeus Frios e Montanhosos",
+                feedback: "Sim! Sonho em te levar para um lugar frio, te abraçar e te esquentar na montanha. Nosso amor viaja o mundo! 💜"
+            }
+        ];
+
+        const quizContainer = document.getElementById('quizContainer');
+        const restartQuizBtn = document.getElementById('restartQuizBtn');
+        let currentQuestion = 0;
+        let score = 0;
+        let answered = false;
+
+        function loadQuestion() {
+            answered = false;
+            quizContainer.style.opacity = 0;
+            restartQuizBtn.style.display = 'none';
+
+            if (currentQuestion >= quizData.length) {
+                showQuizResults();
+                return;
+            }
+
+            const data = quizData[currentQuestion];
+            const html = `
+                <div class="quiz-card">
+                    <div class="question">Pergunta ${currentQuestion + 1}/${quizData.length}: ${data.question}</div>
+                    <div class="options" id="options-${currentQuestion}">
+                        ${data.options.map((option, index) => 
+                            `<button data-answer="${option}">${option}</button>`
+                        ).join('')}
+                    </div>
+                </div>
+            `;
+            quizContainer.innerHTML = html;
+            
+            document.getElementById(`options-${currentQuestion}`).querySelectorAll('button').forEach(button => {
+                button.addEventListener('click', handleAnswer);
+            });
+            
+            setTimeout(() => { quizContainer.style.opacity = 1; }, 100);
+        }
+
+        function handleAnswer(e) {
+            if (answered) return;
+            answered = true;
+
+            const selectedAnswer = e.target.getAttribute('data-answer');
+            const data = quizData[currentQuestion];
+            const isCorrect = selectedAnswer === data.correctAnswer;
+            
+            e.target.classList.add(isCorrect ? 'correct' : 'wrong');
+
+            document.getElementById(`options-${currentQuestion}`).querySelectorAll('button').forEach(button => {
+                button.disabled = true;
+            });
+            
+            if (isCorrect) {
+                score++;
+                showAchievement("✅ Acerto Perfeito!", data.feedback);
+            } else {
+                showAchievement("❌ Ops...", `Quase! A resposta correta era: "${data.correctAnswer}". Não tem problema, Meu Amorzinho!`);
+                document.getElementById(`options-${currentQuestion}`).querySelectorAll('button').forEach(button => {
+                    if (button.getAttribute('data-answer') === data.correctAnswer) {
+                        button.classList.add('correct');
+                    }
+                });
+            }
+            
+            // Atraso de 5 segundos para o feedback
+            setTimeout(() => {
+                currentQuestion++;
+                loadQuestion();
+            }, FEEDBACK_DELAY); 
+        }
+
+        function showQuizResults() {
+            quizContainer.innerHTML = `
+                <div class="quiz-card">
+                    <h3 style="color: var(--gold); font-size: 2.5rem; margin-bottom: 20px;">Fim do Quiz!</h3>
+                    <p style="color: var(--silver); font-size: 1.3rem;">Você acertou **${score}** de ${quizData.length} perguntas!</p>
+                    <p style="color: var(--neon-red); margin-top: 15px; font-weight: 600;">Seu resultado é um reflexo do nosso amor. Obrigado por jogar, minha Suene! 💜</p>
+                </div>
+            `;
+            restartQuizBtn.style.display = 'block';
+            if (score === quizData.length) {
+                showAchievement("👑 Gênio do Amor!", "Você acertou todas as perguntas! Isso é prova do nosso amor!");
+            }
+        }
+        
+        restartQuizBtn.addEventListener('click', () => {
+            currentQuestion = 0;
+            score = 0;
+            loadQuestion();
+        });
+
+        
+        // =========================================================
+        // ===== MINI-GAME 3.0 (ROUNDS, BÔNUS, CONGELAR) =====
+        // =========================================================
+
+        const gameArea = document.getElementById('gameArea');
+        const startGameBtn = document.getElementById('startGameBtn');
+        const gameScoreEl = document.getElementById('gameScore');
+        const gameRoundEl = document.getElementById('gameRound');
+        const gameTimerEl = document.getElementById('gameTimer');
+        const gameStatusEl = document.getElementById('gameStatus');
+
+        let gameScore = 0;
+        let gameTime = 30;
+        let gameTimerInterval;
+        let gameTargetInterval;
+        let gameActive = false;
+        let isFrozen = false;
+        let currentRound = 1;
+        
+        const gameRounds = [
+            { round: 1, name: "Nível Coração ❤️", duration: 30, targetScore: 10, spawnRate: 1000 },
+            { round: 2, name: "Nível Girassol 🌻", duration: 25, targetScore: 15, spawnRate: 800 },
+            { round: 3, name: "Nível Doce 🍬", duration: 20, targetScore: 20, spawnRate: 600 }
+        ];
+
+        const gameFeedbackPhrases = [
+            "Acertou, minha Branquinha! 💖", "Que reflexo, Minha Princesa! 👑",
+            "Isso aí, Meu Docinho! 🍬", "Você é a Minha Vida! ✨",
+            "Seu clique é tão perfeito quanto o seu sorriso!", "Você é meu alvo favorito, meu amorzinho!",
+            "Um ponto para o nosso amor! 💜"
+        ];
+
+        function showGameFeedback(x, y) {
+            const phrase = gameFeedbackPhrases[Math.floor(Math.random() * gameFeedbackPhrases.length)];
+            const feedbackEl = document.createElement('div');
+            feedbackEl.className = 'feedback-popup';
+            feedbackEl.textContent = phrase;
+            feedbackEl.style.left = `${x}px`;
+            feedbackEl.style.top = `${y}px`;
+            body.appendChild(feedbackEl);
+            
+            setTimeout(() => feedbackEl.remove(), 1000);
+        }
+        
+        function getTargetData(round) {
+            const rand = Math.random();
+            // Round 1: 70% Coração, 20% Penalidade, 10% Congelar
+            if (round === 1) {
+                if (rand < 0.7) return { type: 'heart', emoji: (Math.random() > 0.5 ? '❤️' : '💜'), points: 1, speed: 5 };
+                if (rand < 0.9) return { type: 'broken', emoji: '💔', points: -5, speed: 6 };
+                return { type: 'freeze', emoji: '❄️', points: 0, speed: 4 };
+            }
+            // Round 2: 50% Coração, 20% Girassol, 10% Gato, 10% Congelar, 10% Penalidade
+            if (round === 2) {
+                if (rand < 0.5) return { type: 'heart', emoji: (Math.random() > 0.5 ? '❤️' : '💜'), points: 1, speed: 5 };
+                if (rand < 0.7) return { type: 'sunflower', emoji: '🌻', points: 3, speed: 4 };
+                if (rand < 0.8) return { type: 'cat', emoji: '🐱', points: 10, speed: 2 }; // Gato Bônus
+                if (rand < 0.9) return { type: 'broken', emoji: '💔', points: -5, speed: 6 };
+                return { type: 'freeze', emoji: '❄️', points: 0, speed: 4 };
+            }
+             // Round 3: 40% Coração, 20% Girassol, 15% Doce, 10% Gato, 10% Congelar, 5% Penalidade
+            if (round === 3) {
+                if (rand < 0.4) return { type: 'heart', emoji: (Math.random() > 0.5 ? '❤️' : '💜'), points: 1, speed: 5 };
+                if (rand < 0.6) return { type: 'sunflower', emoji: '🌻', points: 3, speed: 4 };
+                if (rand < 0.75) return { type: 'sweet', emoji: '🍬', points: 5, speed: 3 }; // Doce Bônus
+                if (rand < 0.85) return { type: 'cat', emoji: '🐱', points: 10, speed: 2 };
+                if (rand < 0.95) return { type: 'freeze', emoji: '❄️', points: 0, speed: 4 };
+                return { type: 'broken', emoji: '💔', points: -5, speed: 6 };
+            }
+        }
+
+        function createTarget() {
+            if (!gameActive || isFrozen) return;
+
+            const targetData = getTargetData(currentRound);
+            
+            const target = document.createElement('div');
+            target.className = 'target-item';
+            target.innerHTML = targetData.emoji;
+            target.dataset.points = targetData.points;
+            target.dataset.type = targetData.type;
+            
+            const areaRect = gameArea.getBoundingClientRect();
+            
+            target.style.top = `${Math.random() * (areaRect.height - 40)}px`;
+            target.style.animationDuration = `${Math.random() * 2 + targetData.speed}s`;
+            
+            // Inicia da esquerda ou direita
+            if (Math.random() > 0.5) {
+                target.style.left = '-50px';
+                target.style.animationName = 'float-across-lr';
+            } else {
+                target.style.left = `${areaRect.width + 50}px`;
+                target.style.animationName = 'float-across-rl';
+            }
+            
+            target.addEventListener('click', (e) => {
+                e.stopPropagation();
+                if (isFrozen && targetData.type !== 'freeze') return; // Só pode clicar em alvos normais se não estiver congelado
+                
+                playHitSound(); // Toca o som de acerto
+                
+                // Se for o Floco de Neve (Especial)
+                if (targetData.type === 'freeze') {
+                    target.remove();
+                    freezeGame();
+                    return;
+                }
+                
+                // Se for o Gato (Bônus Imã)
+                if (targetData.type === 'cat') {
+                    collectAllBonuses();
+                }
+                
+                const points = parseInt(target.dataset.points);
+                gameScore += points;
+                gameScoreEl.textContent = gameScore;
+                
+                showGameFeedback(e.clientX, e.clientY);
+                
+                target.remove();
+            });
+
+            gameArea.appendChild(target);
+            
+            setTimeout(() => {
+                target.remove();
+            }, 6000); // Remove após 6 segundos se não for clicado
+        }
+        
+        function freezeGame() {
+            isFrozen = true;
+            gameArea.classList.add('frozen');
+            
+            setTimeout(() => {
+                isFrozen = false;
+                gameArea.classList.remove('frozen');
+            }, 3000); // Congelado por 3 segundos
+        }
+        
+        // NOVO: Bônus Gato-Imã
+        function collectAllBonuses() {
+            gameArea.querySelectorAll('.target-item').forEach(target => {
+                const type = target.dataset.type;
+                if (type === 'heart' || type === 'sunflower' || type === 'sweet') {
+                    gameScore += parseInt(target.dataset.points);
+                    target.remove();
+                }
+            });
+            gameScoreEl.textContent = gameScore;
+            showGameFeedback(window.innerWidth / 2, window.innerHeight / 2);
+        }
+
+        function updateTimer() {
+            gameTime--;
+            gameTimerEl.textContent = gameTime;
+
+            if (gameTime <= 0) {
+                endGame(false); // Perdeu (Tempo acabou)
+            } else {
+                gameTimerInterval = setTimeout(updateTimer, 1000);
+            }
+        }
+
+        function startGame(round) {
+            if (gameActive) return;
+
+            const roundData = gameRounds[round - 1];
+            if (!roundData) {
+                endGame(true); // Ganhou tudo
+                return;
+            }
+
+            gameActive = true;
+            isFrozen = false;
+            gameScore = (round === 1) ? 0 : gameScore; // Mantém a pontuação se não for round 1
+            gameTime = roundData.duration;
+            
+            gameScoreEl.textContent = gameScore;
+            gameTimerEl.textContent = gameTime;
+            gameRoundEl.textContent = roundData.round;
+            gameStatusEl.textContent = `Round ${roundData.round}: ${roundData.name}`;
+            gameStatusEl.style.display = 'block';
+            
+            gameArea.querySelectorAll('.target-item').forEach(h => h.remove());
+
+            setTimeout(() => {
+                gameStatusEl.style.display = 'none';
+                gameTimerInterval = setTimeout(updateTimer, 1000);
+                gameTargetInterval = setInterval(createTarget, roundData.spawnRate);
+            }, 2000); // 2 segundos para ler o nome do round
+            
+            startGameBtn.textContent = 'Em Andamento...';
+            startGameBtn.disabled = true;
+        }
+
+        function endGame(didWin) {
+            gameActive = false;
+            clearTimeout(gameTimerInterval);
+            clearInterval(gameTargetInterval);
+
+            const roundData = gameRounds[currentRound - 1];
+            
+            // Passou de Round?
+            if (!didWin && roundData && gameScore >= roundData.targetScore) {
+                currentRound++;
+                gameStatusEl.textContent = `Round ${currentRound} Próximo!`;
+                gameStatusEl.style.display = 'block';
+                setTimeout(() => startGame(currentRound), 2000);
+                return;
+            }
+            
+            // Não passou de round ou ganhou tudo
+            let finalMessage = `Fim de Jogo! Pontuação: ${gameScore}`;
+            if (didWin) {
+                finalMessage = `ZEROU! ${gameScore} Pontos! Minha Princesa! 👑`;
+                showAchievement("🏆 CAMPEÃ!", "Você zerou o jogo do nosso amor!");
+            } else {
+                finalMessage = `Tempo Esgotado! Pontuação: ${gameScore}`;
+            }
+            
+            gameStatusEl.textContent = finalMessage;
+            gameStatusEl.style.display = 'block';
+            startGameBtn.textContent = 'Jogar Novamente';
+            startGameBtn.disabled = false;
+            
+            gameArea.querySelectorAll('.target-item').forEach(h => h.remove());
+        }
+
+        startGameBtn.addEventListener('click', () => {
+            currentRound = 1; // Reseta para o round 1
+            startGame(currentRound);
+        });
+
+        
+        // =========================================================
+        // ===== INICIALIZAÇÃO GERAL E OBSERVERS =====
+        // =========================================================
+        
+        function createParticle() {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.animationDuration = (Math.random() * 6 + 4) + 's';
+            particle.style.animationDelay = Math.random() * 2 + 's';
+            
+            body.querySelector('.particles').appendChild(particle);
+            setTimeout(() => particle.remove(), 10000);
+        }
+
+        function showAchievement(title, description) {
+            if (achievementTimeout) clearTimeout(achievementTimeout);
+            
+            const achievement = document.createElement('div');
+            achievement.innerHTML = `
+                <div style="font-size: 1.5rem; margin-bottom: 5px;">${title}</div>
+                <div style="font-size: 0.9rem; opacity: 0.8;">${description}</div>
+            `;
+            achievement.className = 'notification-div';
+            achievement.style.cssText = `
+                position: fixed;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                background: linear-gradient(45deg, var(--accent-red), var(--deep-red));
+                color: white;
+                padding: 20px 30px;
+                border-radius: 15px;
+                text-align: center;
+                z-index: 99999;
+                box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
+                animation: achievement-popup ${FEEDBACK_DELAY / 1000}s ease-in-out forwards;
+                backdrop-filter: blur(10px);
+                border: 2px solid var(--glass-border);
+            `;
+            
+            body.appendChild(achievement);
+            achievementTimeout = setTimeout(() => achievement.remove(), FEEDBACK_DELAY);
+        }
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            loadQuestion(); 
+            
+            const elements = document.querySelectorAll('.photo-frame, .special-message, .video-section, .quiz-section, .minigame-section, .anime-section');
+            const observerOptions = { threshold: 0.1, rootMargin: '0px 0px -50px 0px' };
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('animate-in');
+                    }
+                });
+            }, observerOptions);
+
+            elements.forEach(el => observer.observe(el));
+            
+            for (let i = 0; i < 15; i++) {
+                setTimeout(() => createParticle(), i * 300);
+            }
+            
+            document.body.style.opacity = '0';
+            setTimeout(() => {
+                document.body.style.transition = 'opacity 1s ease';
+                document.body.style.opacity = '1';
+            }, 100);
+        });
+
+        const extraStyles = document.createElement('style');
+        extraStyles.textContent = `
+            @keyframes float-across-lr { 0% { transform: translateX(-100px); } 100% { transform: translateX(calc(100vw + 100px)); } }
+            @keyframes float-across-rl { 0% { transform: translateX(calc(100vw + 100px)); } 100% { transform: translateX(-100px); } }
+            @keyframes ultra-text { 0% { opacity: 0; transform: translate(-50%, -50%) scale(0) rotate(0deg); } 50% { opacity: 1; transform: translate(-50%, -50%) scale(1.2) rotate(180deg); } 100% { opacity: 0; transform: translate(-50%, -50%) scale(0) rotate(360deg); } }
+            @keyframes ripple-effect { 0% { transform: scale(0); opacity: 1; } 100% { transform: scale(4); opacity: 0; } }
+            @keyframes notification-slide { 0% { transform: translateX(100%); opacity: 0; } 10%, 90% { transform: translateX(0); opacity: 1; } 100% { transform: translateX(100%); opacity: 0; } }
+            @keyframes sound-wave { 0% { height: 10px; opacity: 0.5; } 100% { height: 50px; opacity: 1; } }
+            @keyframes te-amo-main { 0% { opacity: 0; transform: translate(-50%, -50%) scale(0) rotate(0deg); background-position: 0% 50%; } 20% { opacity: 1; transform: translate(-50%, -50%) scale(1.5) rotate(5deg); background-position: 100% 50%; } 40% { transform: translate(-50%, -50%) scale(1.2) rotate(-3deg); background-position: 0% 50%; } 60% { transform: translate(-50%, -50%) scale(1.3) rotate(2deg); background-position: 100% 50%; } 80% { transform: translate(-50%, -50%) scale(1.1) rotate(0deg); background-position: 0% 50%; } 100% { opacity: 0; transform: translate(-50%, -50%) scale(0.5) rotate(0deg); background-position: 100% 50%; } }
+            @keyframes te-amo-float { 0% { opacity: 0; transform: scale(0) rotate(0deg); } 20% { opacity: 1; transform: scale(1.2) rotate(10deg); } 50% { opacity: 1; transform: scale(1) rotate(-5deg) translateY(-20px); } 80% { opacity: 1; transform: scale(1.1) rotate(5deg) translateY(-40px); } 100% { opacity: 0; transform: scale(0.5) rotate(0deg) translateY(-60px); } }
+            @keyframes te-amo-rain { 0% { opacity: 0; transform: translateY(-50px) rotate(0deg) scale(0.8); } 10% { opacity: 1; transform: translateY(0px) rotate(10deg) scale(1); } 90% { opacity: 1; transform: translateY(calc(100vh - 100px)) rotate(-10deg) scale(0.9); } 100% { opacity: 0; transform: translateY(100vh) rotate(0deg) scale(0.5); } }
+            @keyframes love-pulse { 0% { opacity: 0; transform: scale(0.8); } 50% { opacity: 1; transform: scale(1.2); } 100% { opacity: 0; transform: scale(1.5); } }
+            .animate-in { animation: slideUp 0.8s ease-out forwards; }
+            @keyframes achievement-popup { 0% { transform: translate(-50%, -50%) scale(0.8); opacity: 0; } 15% { transform: translate(-50%, -50%) scale(1.1); opacity: 1; } 85% { transform: translate(-50%, -50%) scale(1); opacity: 1; } 100% { transform: translate(-50%, -50%) scale(0.8); opacity: 0; } }
+        `;
+        document.head.appendChild(extraStyles);
+
+        console.log('Finalizado! Site de Amor para Suene com Quiz e Mini-Game 3.0 pronto! Feito por Rico. ✨');
+
+    </script>
+</body>
+</html>
